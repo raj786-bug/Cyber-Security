@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cyber Smart Family Challenge</title>
+<style>
+  :root {
+    --primary: #00bcd4;
+    --accent: #ffeb3b;
+    --bg: #0a192f;
+    --text: #ffffff;
+    --success: #00e676;
+    --error: #ff5252;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    background: linear-gradient(135deg, #0a192f 0%, #1a3a52 100%);
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+  }
+
+  .container {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0, 188, 212, 0.3);
+    width: 100%;
+    max-width: 850px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  h1 {
+    color: var(--accent);
+    margin-top: 0;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  }
+
+  h2 {
+    color: var(--primary);
+  }
+
+  button {
+    background: linear-gradient(135deg, var(--primary), #0097a7);
+    color: #fff;
+    border: none;
+    padding: 12px 24px;
+    font-size: 1rem;
+    margin: 8px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 4px 15px rgba(0, 188, 212, 0.4);
+    font-weight: 600;
+  }
+
+  button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 188, 212, 0.6);
+  }
+
+  button:active {
+    transform: translateY(0);
+  }
+
+  button.secondary {
+    background: linear-gradient(135deg, #555, #777);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  }
+
+  .fade {
+    animation: fadeIn 0.6s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .question-box {
+    background: rgba(255, 255, 255, 0.1);
+    border-left: 5px solid var(--primary);
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+  }
+
+  .feedback {
+    margin-top: 15px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    padding: 15px;
+    border-radius: 10px;
+  }
+
+  .scoreboard {
+    margin: 20px 0;
+    font-size: 1.2rem;
+    color: var(--accent);
+    font-weight: bold;
+    padding: 15px;
+    background: rgba(255, 235, 59, 0.1);
+    border-radius: 10px;
+    border: 2px solid var(--accent);
+  }
+
+  .game-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin: 20px 0;
+  }
+
+  .game-card {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 20px;
+    border-radius: 15px;
+    border: 2px solid rgba(0, 188, 212, 0.3);
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+
+  .game-card:hover {
+    border-color: var(--primary);
+    transform: scale(1.05);
+    box-shadow: 0 8px 25px rgba(0, 188, 212, 0.4);
+  }
+
+  .game-canvas {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    margin: 20px 0;
+    padding: 20px;
+  }
+
+  .phish-email {
+    background: rgba(255, 255, 255, 0.9);
+    color: #333;
+    padding: 20px;
+    border-radius: 10px;
+    margin: 15px 0;
+    text-align: left;
+    border: 2px solid #ddd;
+  }
+
+  .highlight-red {
+    background: rgba(255, 82, 82, 0.3);
+    padding: 2px 5px;
+    border-radius: 3px;
+    cursor: pointer;
+  }
+
+  .password-strength {
+    height: 30px;
+    background: #333;
+    border-radius: 15px;
+    overflow: hidden;
+    margin: 15px 0;
+  }
+
+  .password-bar {
+    height: 100%;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+  }
+
+  .grid-game {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    max-width: 400px;
+    margin: 20px auto;
+  }
+
+  .grid-item {
+    aspect-ratio: 1;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid var(--primary);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .grid-item:hover {
+    background: rgba(0, 188, 212, 0.3);
+    transform: scale(1.1);
+  }
+
+  .grid-item.matched {
+    background: rgba(0, 230, 118, 0.3);
+    border-color: var(--success);
+    cursor: default;
+  }
+
+  .grid-item.flipped {
+    background: rgba(0, 188, 212, 0.5);
+  }
+
+  .timer {
+    font-size: 1.5rem;
+    color: var(--accent);
+    margin: 15px 0;
+    font-weight: bold;
+  }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin: 20px 0;
+  }
+
+  .final-score {
+    background: linear-gradient(135deg, rgba(0, 188, 212, 0.2), rgba(255, 235, 59, 0.2));
+    padding: 30px;
+    border-radius: 20px;
+    margin: 20px 0;
+    border: 3px solid var(--accent);
+  }
+
+  .trophy {
+    font-size: 4rem;
+    animation: bounce 1s infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+  }
+
+  .badge {
+    display: inline-block;
+    background: var(--primary);
+    padding: 5px 15px;
+    border-radius: 20px;
+    margin: 5px;
+    font-size: 0.9rem;
+  }
+
+  input[type="text"] {
+    width: 100%;
+    padding: 15px;
+    font-size: 1.2rem;
+    border-radius: 10px;
+    border: 2px solid var(--primary);
+    margin: 15px 0;
+    background: rgba(255, 255, 255, 0.9);
+    color: #333;
+  }
+</style>
+</head>
+<body>
+<div class="container fade" id="gameContainer"></div>
+
+<script>
+const container = document.getElementById("gameContainer");
+let totalScore = 0;
+let gamesCompleted = new Set();
+
+// Initialize
+showMainMenu();
+
+function showMainMenu() {
+  container.innerHTML = `
+    <h1>🛡️ Cyber Smart Family Challenge</h1>
+    <p>Learn to stay safe online with fun interactive games and challenges! 👨‍👩‍👧‍👦</p>
+    <div class="scoreboard">Total Score: ${totalScore} | Games Completed: ${gamesCompleted.size}/10</div>
+    
+    <div class="game-grid">
+      <div class="game-card" onclick="startGame(1)">
+        <div style="font-size: 3rem;">🕵️</div>
+        <strong>Spot the Phish</strong>
+        <p style="font-size: 0.9rem;">Find suspicious emails</p>
+      </div>
+      <div class="game-card" onclick="startGame(2)">
+        <div style="font-size: 3rem;">🔒</div>
+        <strong>Password Builder</strong>
+        <p style="font-size: 0.9rem;">Create strong passwords</p>
+      </div>
+      <div class="game-card" onclick="startGame(3)">
+        <div style="font-size: 3rem;">🚫</div>
+        <strong>Stranger Danger</strong>
+        <p style="font-size: 0.9rem;">Online safety quiz</p>
+      </div>
+      <div class="game-card" onclick="startGame(4)">
+        <div style="font-size: 3rem;">🎯</div>
+        <strong>Safe Click</strong>
+        <p style="font-size: 0.9rem;">Click only safe links</p>
+      </div>
+      <div class="game-card" onclick="startGame(5)">
+        <div style="font-size: 3rem;">🧩</div>
+        <strong>Privacy Puzzle</strong>
+        <p style="font-size: 0.9rem;">Match privacy settings</p>
+      </div>
+      <div class="game-card" onclick="startGame(6)">
+        <div style="font-size: 3rem;">⚡</div>
+        <strong>Rapid Fire Quiz</strong>
+        <p style="font-size: 0.9rem;">Beat the clock!</p>
+      </div>
+      <div class="game-card" onclick="startGame(7)">
+        <div style="font-size: 3rem;">🚨</div>
+        <strong>Real or Fake</strong>
+        <p style="font-size: 0.9rem;">Spot misinformation</p>
+      </div>
+      <div class="game-card" onclick="startGame(8)">
+        <div style="font-size: 3rem;">🎮</div>
+        <strong>Cyber Memory</strong>
+        <p style="font-size: 0.9rem;">Match safety pairs</p>
+      </div>
+      <div class="game-card" onclick="startGame(9)">
+        <div style="font-size: 3rem;">📱</div>
+        <strong>App Inspector</strong>
+        <p style="font-size: 0.9rem;">Check permissions</p>
+      </div>
+      <div class="game-card" onclick="startGame(10)">
+        <div style="font-size: 3rem;">🏆</div>
+        <strong>Final Challenge</strong>
+        <p style="font-size: 0.9rem;">Ultimate cyber test</p>
+      </div>
+    </div>
+
+    <button class="secondary" onclick="showFinalScore()">📊 View Final Score</button>
+  `;
+}
+
+function startGame(gameId) {
+  switch(gameId) {
+    case 1: game1(); break;
+    case 2: game2(); break;
+    case 3: game3(); break;
+    case 4: game4(); break;
+    case 5: game5(); break;
+    case 6: game6(); break;
+    case 7: game7(); break;
+    case 8: game8(); break;
+    case 9: game9(); break;
+    case 10: game10(); break;
+  }
+}
+
+function endGame(score, maxScore, gameName) {
+  gamesCompleted.add(gameName);
+  totalScore += score;
+  
+  const percentage = Math.round((score / maxScore) * 100);
+  let message = "";
+  
+  if (percentage >= 80) {
+    message = "🌟 Brilliant! You're a Cyber Hero!";
+  } else if (percentage >= 60) {
+    message = "⚡ Great job! Stay alert & aware.";
+  } else {
+    message = "🧠 Keep learning! Practice makes perfect.";
+  }
+
+  container.innerHTML = `
+    <h1>${gameName} - Complete!</h1>
+    <div class="final-score fade">
+      <div class="trophy">🏆</div>
+      <h2>Your Score: ${score} / ${maxScore}</h2>
+      <h3>${percentage}%</h3>
+      <p style="font-size: 1.2rem;">${message}</p>
+    </div>
+    <div class="scoreboard">Total Score: ${totalScore} | Games Completed: ${gamesCompleted.size}/10</div>
+    <button onclick="showMainMenu()">🏠 Back to Main Menu</button>
+    <button class="secondary" onclick="showFinalScore()">📊 View Final Score</button>
+  `;
+}
+
+function showFinalScore() {
+  const badges = [];
+  if (totalScore >= 500) badges.push("🏆 Cyber Master");
+  if (totalScore >= 300) badges.push("🛡️ Security Expert");
+  if (gamesCompleted.size >= 5) badges.push("🎮 Game Champion");
+  if (gamesCompleted.size === 10) badges.push("⭐ Perfect Completion");
+
+  container.innerHTML = `
+    <h1>📊 Final Score Report</h1>
+    <div class="final-score fade">
+      <div class="trophy">🏆</div>
+      <h2>Total Score: ${totalScore}</h2>
+      <h3>Games Completed: ${gamesCompleted.size}/10</h3>
+      
+      ${badges.length > 0 ? `
+        <div style="margin: 20px 0;">
+          <h3>Achievements:</h3>
+          ${badges.map(b => `<div class="badge">${b}</div>`).join('')}
+        </div>
+      ` : ''}
+      
+      <p style="margin-top: 20px;">
+        ${totalScore >= 500 ? "Outstanding! You've mastered cyber security!" :
+          totalScore >= 300 ? "Excellent work! Keep practicing to become a master!" :
+          "Good start! Play more games to improve your score!"}
+      </p>
+    </div>
+    
+    <button onclick="showMainMenu()">🏠 Back to Main Menu</button>
+    <button class="secondary" onclick="totalScore = 0; gamesCompleted.clear(); showMainMenu()">🔄 Reset Progress</button>
+  `;
+}
+
+// Game 1: Spot the Phishing Email
+function game1() {
+  const emails = [
+    {
+      from: "payments@amaz0n-verify.com",
+      subject: "URGENT: Verify your account NOW!",
+      body: "Your Amazon account will be suspended. Click here immediately to verify: http://amaz0n-verify.com/login",
+      suspicious: ["amaz0n-verify.com", "URGENT", "suspended", "Click here immediately"],
+      isFake: true
+    },
+    {
+      from: "security@irctc.co.in",
+      subject: "Ticket Booking Confirmation",
+      body: "Your ticket from Delhi to Mumbai has been confirmed. PNR: 1234567890. Visit www.irctc.co.in for details.",
+      suspicious: [],
+      isFake: false
+    },
+    {
+      from: "prize@lottery-winner.net",
+      subject: "Congratulations! You've won ₹5 Lakh!",
+      body: "You have won our lottery! Send your bank details to claim your prize now!",
+      suspicious: ["lottery-winner.net", "won", "bank details"],
+      isFake: true
+    }
+  ];
+  
+  let currentEmail = 0;
+  let score = 0;
+  let foundSuspicious = [];
+
+  function showEmail() {
+    const email = emails[currentEmail];
+    let bodyHTML = email.body;
+    
+    email.suspicious.forEach(word => {
+      const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      bodyHTML = bodyHTML.replace(new RegExp(escaped, 'g'), 
+        `<span class="highlight-red" onclick="clickSuspicious('${word}')">${word}</span>`);
+    });
+
+    container.innerHTML = `
+      <h1>🕵️ Spot the Phishing Email</h1>
+      <p>Click on suspicious parts, then judge if it's real or fake!</p>
+      <div class="scoreboard">Email ${currentEmail + 1} of ${emails.length} | Score: ${score}</div>
+      
+      <div class="phish-email fade">
+        <strong>From:</strong> ${email.from}<br>
+        <strong>Subject:</strong> ${email.subject}<br><br>
+        ${bodyHTML}
+      </div>
+      
+      <button onclick="judgeEmail(true)">🚨 This is FAKE</button>
+      <button onclick="judgeEmail(false)">✅ This is REAL</button>
+      <div class="feedback" id="feedback"></div>
+      <button class="secondary" onclick="showMainMenu()">🏠 Main Menu</button>
+    `;
+
+    window.clickSuspicious = function(word) {
+      if (!foundSuspicious.includes(word)) {
+        foundSuspicious.push(word);
+        const fb = document.getElementById("feedback");
+        fb.style.color = "#00e676";
+        fb.textContent = `✅ Good catch! "${word}" is suspicious!`;
+        score += 5;
+        const scoreEl = document.querySelector(".scoreboard");
+        scoreEl.textContent = `Email ${currentEmail + 1} of ${emails.length} | Score: ${score}`;
+      }
+    };
+
+    window.judgeEmail = function(userSaysFake) {
+      const email = emails[currentEmail];
+      const fb = document.getElementById("feedback");
+      
+      if (userSaysFake === email.isFake) {
+        score += 20;
+        fb.style.color = "#00e676";
+        fb.textContent = "✅ Correct! " + (email.isFake ? "This was a phishing attempt!" : "This was legitimate!");
+      } else {
+        fb.style.color = "#ff5252";
+        fb.textContent = "❌ Wrong! " + (email.isFake ? "This was a phishing scam." : "This was a real email.");
+      }
+
+      currentEmail++;
+      foundSuspicious = [];
+      setTimeout(() => {
+        if (currentEmail < emails.length) showEmail();
+        else endGame(score, 75, "Spot the Phish");
+      }, 2000);
+    };
+  }
+
+  showEmail();
+}
+
+// Game 2: Password Strength Builder
+function game2() {
+  let password = "";
+  let score = 0;
+  const maxAttempts = 3;
+  let attempts = 0;
+
+  function checkStrength(pwd) {
+    let strength = 0;
+    if (pwd.length >= 8) strength += 20;
+    if (pwd.length >= 12) strength += 10;
+    if (/[a-z]/.test(pwd)) strength += 15;
+    if (/[A-Z]/.test(pwd)) strength += 15;
+    if (/[0-9]/.test(pwd)) strength += 20;
+    if (/[^a-zA-Z0-9]/.test(pwd)) strength += 20;
+    return strength;
+  }
+
+  function updateDisplay() {
+    const strength = checkStrength(password);
+    let color = "#ff5252";
+    let label = "Weak";
+    
+    if (strength >= 80) {
+      color = "#00e676";
+      label = "Strong";
+    } else if (strength >= 50) {
+      color = "#ffeb3b";
+      label = "Medium";
+    }
+
+    container.innerHTML = `
+      <h1>🔒 Password Strength Builder</h1>
+      <p>Build a strong password! Include: letters, numbers, symbols, and 8+ characters</p>
+      <div class="scoreboard">Attempt ${attempts + 1} of ${maxAttempts}</div>
+      
+      <div class="game-canvas fade">
+        <input type="text" value="${password}" readonly>
+        
+        <div class="password-strength">
+          <div class="password-bar" style="width: ${strength}%; background: ${color};">
+            ${label} (${strength}%)
+          </div>
+        </div>
+
+        <div class="options-grid">
+          <button onclick="addChar('A')">Add A-Z</button>
+          <button onclick="addChar('a')">Add a-z</button>
+          <button onclick="addChar('1')">Add 0-9</button>
+          <button onclick="addChar('@')">Add @#$</button>
+          <button onclick="deleteChar()">⬅️ Delete</button>
+          <button onclick="clearPassword()">🔄 Clear</button>
+        </div>
+        
+        <button onclick="submitPassword()" style="margin-top: 20px; font-size: 1.2rem;">✅ Submit Password</button>
+      </div>
+      
+      <div class="feedback" id="feedback"></div>
+      <button class="secondary" onclick="showMainMenu()">🏠 Main Menu</button>
+    `;
+  }
+
+  window.addChar = function(type) {
+    const chars = {
+      'A': 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
+      'a': 'abcdefghijklmnopqrstuvwxyz',
+      '1': '0123456789',
+      '@': '@#$%^&*!?'
+    };
+    const char = chars[type][Math.floor(Math.random() * chars[type].length)];
+    password += char;
+    updateDisplay();
+  };
+
+  window.deleteChar = function() {
+    password = password.slice(0, -1);
+    updateDisplay();
+  };
+
+  window.clearPassword = function() {
+    password = '';
+    updateDisplay();
+  };
+
+  window.submitPassword = function() {
+    const strength = checkStrength(password);
+    const fb = document.getElementById("feedback");
+    
+    if (strength >= 80) {
+      score = 100;
+      fb.style.color = "#00e676";
+      fb.textContent = "🌟 Excellent! That's a very strong password!";
+      setTimeout(() => endGame(score, 100, "Password Builder"), 2000);
+    } else {
+      attempts++;
+      fb.style.color = "#ff5252";
+      fb.textContent = `❌ Not strong enough! ${strength < 50 ? "Add more variety!" : "Almost there, add more characters!"}`;
+      
+      if (attempts >= maxAttempts) {
+        setTimeout(() => endGame(score, 100, "Password Builder"), 2000);
+      }
+    }
+  };
+
+  updateDisplay();
+}
+
+// Game 3: Stranger Danger Quiz
+function game3() {
+  const questions = [
+    {
+      q: "A stranger online offers you free game coins. What do you do?",
+      options: ["Accept the offer", "Report and tell parent", "Share only email"],
+      a: 1,
+      explain: "Never trust strangers offering free things online!"
+    },
+    {
+      q: "Someone you don't know sends a friend request. What should you do?",
+      options: ["Accept immediately", "Ignore or reject", "Message them first"],
+      a: 1,
+      explain: "Only connect with people you know in real life!"
+    },
+    {
+      q: "An online friend asks for your home address. What do you do?",
+      options: ["Tell them", "Block and report", "Give a fake address"],
+      a: 1,
+      explain: "Never share personal information with online strangers!"
+    },
+    {
+      q: "Best way to deal with online bullying?",
+      options: ["Fight back", "Report and block", "Keep it secret"],
+      a: 1,
+      explain: "Always report cyberbullying to adults and block the bully!"
+    }
+  ];
+
+  runQuizGame(questions, "🚫 Stranger Danger Quiz", 80);
+}
+
+// Quiz Game Helper
+function runQuizGame(questions, title, maxScore) {
+  let currentQ = 0;
+  let score = 0;
+
+  function showQuestion() {
+    const q = questions[currentQ];
+    
+    container.innerHTML = `
+      <h1>${title}</h1>
+      <p>Question ${currentQ + 1} of ${questions.length}</p>
+      <div class="scoreboard">Score: ${score}</div>
+      
+      <div class="question-box fade">
+        ${q.q}
+      </div>
+      
+      <div class="options-grid">
+        ${q.options.map((opt, i) => `
+          <button onclick="checkAnswer(${i})">${opt}</button>
+        `).join('')}
+      </div>
+      
+      <div class="feedback" id="feedback"></div>
+      <button class="secondary" onclick="showMainMenu()">🏠 Main Menu</button>
+    `;
+  }
+
+  window.checkAnswer = function(idx) {
+    const q = questions[currentQ];
+    const fb = document.getElementById("feedback");
+    
+    if (idx === q.a) {
+      score += 20;
+      fb.style.color = "#00e676";
+      fb.textContent = "✅ Correct! " + q.explain;
+    } else {
+      fb.style.color = "#ff5252";
+      fb.textContent = "❌ Wrong! " + q.explain;
+    }
+
+    currentQ++;
+    setTimeout(() => {
+      if (currentQ < questions.length) showQuestion();
+      else endGame(score, maxScore, title);
+    }, 2000);
+  };
+
+  showQuestion();
+}
+
+// Game 4: Safe Click Challenge
+function game4() {
+  const links = [
+    { text: "🛡️ HTTPS Secure", safe: true },
+    { text: "⚠️ HTTP Only", safe: false },
+    { text: "✅ Official Site", safe: true },
+    { text: "🎁 Free Prize!", safe: false },
+    { text: "🏦 Bank Login", safe: true },
+    { text: "💰 Easy Money", safe: false },
+    { text: "📧 Verify Now!", safe: false },
+    { text: "🔒 Trusted App", safe: true },
+    { text: "👽 Unknown Link", safe: false },
+    { text: "✅ Gov Website", safe: true },
+    { text: "🎯 Click Here!", safe: false },
+    { text: "📱 App Store", safe: true }
+  ];
+
+  let score = 0;
+  let clicks = 0;
+  const maxClicks = 8;
+  let shuffled = [...links].sort(() => Math.random() - 0.5);
+
+  function display() {
+    const available = shuffled.filter(l => !l.clicked).slice(0, 12);
+    
+    container.innerHTML = `
+      <h1>🎯 Safe Click Challenge</h1>
+      <p>Click only on SAFE links! Avoid dangerous ones!</p>
+      <div class="scoreboard">Clicks: ${clicks}/${maxClicks} | Score: ${score}</div>
+      
+      <div class="grid-game fade">
+        ${available.map((link, i) => `
+          <div class="grid-item" onclick="clickLink(${shuffled.indexOf(link)})">
+            ${link.text}
+          </div>
+        `).join('')}
+      </div>
+      
+      <div class="feedback" id="feedback"></div>
+      <button class="secondary" onclick="showMainMenu()">🏠 Main Menu</button>
+    `;
+  }
+
+  window.clickLink = function(index) {
+    const link = shuffled[index];
+    if (link.clicked) return;
+    
+    link.clicked = true;
+    clicks++;
+    
+    const fb = document.getElementById("feedback");
+    if (link.safe) {
+      score += 15;
+      fb.style.color = "#00e676";
+      fb.textContent = "✅ Safe! Good choice!";
+    } else {
+      score = Math.max(0, score - 10);
+      fb.style.color = "#ff5252";
+      fb.textContent = "❌ Danger! That was suspicious!";
+    }
+
+    if (clicks >= maxClicks) {
+      setTimeout(() => endGame(Math.max(0, score), 120, "Safe Click"), 1500);
+    } else {
+      setTimeout(display, 800);
+    }
+  };
+
+  display();
+}
+
+// Game 5: Privacy Settings Matching
+function game5() {
+  const pairs = [
+    { q: "Social Media Profile", a: "Set to Private" },
+    { q: "Location Services", a: "Turn Off When Not Needed" },
+    { q: "App Permissions", a: "Review and Limit" },
+    { q: "Friend Requests", a: "Accept Only Known People" },
+    { q: "Personal Photos", a: "Share With Friends Only" },
+    { q: "Password Sharing", a: "Never Share Passwords" }
+  ];
+
+  let currentQ = 0;
+  let score = 0;
+
+  function showQuestion() {
+    const pair = pairs[currentQ];
+    const allAnswers = [...pairs.map(p => p.a)].sort(() => Math.random() - 0.5);
+
+    container.innerHTML = `
+      <h1>🧩 Privacy Settings Puzzle</h1>
+      <p>Match the best privacy practice!</p>
+      <div class="scoreboard">Question ${currentQ + 1} of ${pairs.length}</div>
+      
+      <div class="question-box fade">
+        <strong style="font-size: 1.3rem;">${pair.q}</strong>
+      </div>
+      
+      <div class="options-grid">
+        ${allAnswers.map(ans => `
+          <button onclick="checkMatch('${ans.replace(/'/g, "\\'")}')">${ans}</button>
+        `).join('')}
+      </div>
+      
+      <div class="feedback" id="feedback"></div>
+      <button class="secondary" onclick="showMainMenu()">🏠 Main Menu</button>
+    `;
+
+    window.checkMatch = function(ans) {
+      const fb = document.getElementById("feedback");
+      if (ans === pairs[currentQ].a) {
+        score += 20;
+        fb.style.color = "#00e676";
+        fb.textContent = "✅ Perfect match! That's the right privacy practice!";
+      } else {
+        fb.style.color = "#ff5252";
+        fb.textContent = "❌ Not quite! Try to think about safety first.";
+      }
+
+      currentQ++;
+      setTimeout(() => {
+        if (currentQ < pairs.length) showQuestion();
+        else endGame(score, 120, "Privacy Puzzle");
+      }, 1800);
+    };
+  }
+
+  showQuestion();
+}
+
+// Game 6: Rapid Fire Quiz with Timer
+function game6() {
+  const questions = [
+    { q: "Strong password has symbols?", a: "Yes" },
+    { q: "Share OTP with friends?", a: "No" },
+    { q: "Click unknown links?", a: "No" },
+    { q: "Use public WiFi for banking?", a: "No" },
+    { q: "Enable two-factor authentication?", a: "Yes" },
+    { q: "Download apps from unknown sources?", a: "No" },
+    { q: "Keep software updated?", a: "Yes" },
+    { q: "Tell strangers your age online?", a: "No" },
+    { q: "Read app permissions before installing?", a: "Yes" },
+    { q: "Accept all cookies on websites?", a: "No" }
+  ];
+
+  let currentQ = 0;
+  let score = 0;
+  let timeLeft = 40;
+  let timer;
+
+  function showQuestion() {
+    timer = setInterval(() => {
+      timeLeft--;
+      const timerEl = document.getElementById("timer");
+      if (timerEl) {
+        timerEl.textContent = `⏱️ Time: ${timeLeft}s`;
+        if (timeLeft <= 10) timerEl.style.color = "#ff5252";
+      }
+      
+      if (timeLeft <= 0) {
+        clearInterval(timer);
+        endGame(score, 200, "Rapid Fire Quiz");
+      }
+    }, 1000);
+
+    updateQuestion();
+  }
+
+  function updateQuestion() {
+    if (currentQ >= questions.length || timeLeft <= 0) {
+      clearInterval(timer);
+      endGame(score, 200, "Rapid Fire Quiz");
+      return;
+    }
+
+    const q = questions[currentQ];
+    container.innerHTML = `
+      <h1>⚡ Rapid Fire Quiz</h1>
+      <p>Answer as many as you can before time runs out!</p>
+      <div class="timer" id="timer">⏱️ Time: ${timeLeft}s</div>
+      <div class="scoreboard">Score: ${score} | Question ${currentQ + 1}/${questions.length}</div>
+      
+      <div class="question-box fade">
+        ${q.q}
+      </div>
+      
+      <button onclick="answer('Yes')">✅ Yes</button>
+      <button onclick="answer('No')">❌ No</button>
+      
+      <div class="feedback" id="feedback"></div>
+      <button class="secondary" onclick="clearInterval(${timer}); showMainMenu()">🏠 Main Menu</button>
+    `;
+  }
+
+  window.answer = function(ans) {
+    const fb = document.getElementById("feedback");
+    if (ans === questions[currentQ].a) {
+      score += 20;
+      fb.style.color = "#00e676";
+      fb.textContent = "✅ Correct!";
+    } else {
+      fb.style.color = "#ff5252";
+      fb.textContent = "❌ Wrong!";
+    }
+
+    currentQ++;
+    setTimeout(updateQuestion, 500);
+  };
+
+  showQuestion();
+}
+
+// Game 7: Real or Fake News
+function game7() {
+  const news = [
+    { text: "Government giving ₹10,000 to all students via WhatsApp link", fake: true, explain: "Fake! Government never distributes money via social media links." },
+    { text: "Cyber Crime Helpline in India is 1930", fake: false, explain: "Real! You can report cyber fraud by calling 1930." },
+    { text: "Drinking home remedies cures all diseases", fake: true, explain: "Fake! Always consult doctors for medical advice." },
+    { text: "Two-factor authentication adds extra security to accounts", fake: false, explain: "Real! 2FA significantly improves account security." },
+    { text: "You won a lottery you never entered! Click to claim", fake: true, explain: "Fake! Classic scam - you can't win what you didn't enter." },
+    { text: "HTTPS websites are more secure than HTTP", fake: false, explain: "Real! HTTPS encrypts your data for safer browsing." }
+  ];
+
+  runQuizGame(news.map(n => ({
+    q: n.text,
+    options: ["Real", "Fake"],
+    a: n.fake ? 1 : 0,
+    explain: n.explain
+  })), "🚨 Real or Fake News", 120);
+}
+
+// Game 8: Cyber Memory Game
+function game8() {
+  const symbols = ["🔒", "🛡️", "🔑", "👁️", "🚨", "💻", "📱", "🌐"];
+  let cards = [...symbols, ...symbols].sort(() => Math.random() - 0.5);
+  let flipped = [];
+  let matched = [];
+  let score = 0;
+  let moves = 0;
+
+  function display() {
+    container.innerHTML = `
+      <h1>🎮 Cyber Memory Game</h1>
+      <p>Match pairs of cyber security symbols!</p>
+      <div class="scoreboard">Moves: ${moves} | Matched: ${matched.length / 2}/${symbols.length}</div>
+      
+      <div class="grid-game fade" style="grid-template-columns: repeat(4, 1fr);">
+        ${cards.map((symbol, i) => `
+          <div class="grid-item ${matched.includes(i) ? 'matched' : ''} ${flipped.includes(i) ? 'flipped' : ''}" 
+               onclick="flipCard(${i})">
+            ${flipped.includes(i) || matched.includes(i) ? symbol : '❓'}
+          </div>
+        `).join('')}
+      </div>
+      
+      <div class="feedback" id="feedback"></div>
+      <button class="secondary" onclick="showMainMenu()">🏠 Main Menu</button>
+    `;
+  }
+
+  window.flipCard = function(index) {
+    if (flipped.length >= 2 || flipped.includes(index) || matched.includes(index)) return;
+    
+    flipped.push(index);
+    display();
+
+    if (flipped.length === 2) {
+      moves++;
+      setTimeout(() => {
+        if (cards[flipped[0]] === cards[flipped[1]]) {
+          matched.push(...flipped);
+          score += 25;
+          document.getElementById("feedback").style.color = "#00e676";
+          document.getElementById("feedback").textContent = "✅ Match found!";
+          
+          if (matched.length === cards.length) {
+            const bonus = Math.max(0, 100 - (moves * 5));
+            score += bonus;
+            setTimeout(() => endGame(score, 300, "Cyber Memory"), 1000);
+          }
+        } else {
+          document.getElementById("feedback").style.color = "#ff5252";
+          document.getElementById("feedback").textContent = "❌ No match!";
+        }
+        flipped = [];
+        display();
+      }, 1000);
+    }
+  };
+
+  display();
+}
+
+// Game 9: App Inspector
+function game9() {
+  const apps = [
+    {
+      name: "Fun Photo Editor",
+      permissions: ["Camera", "Photo Gallery", "Contacts", "Location", "Microphone"],
+      safe: ["Camera", "Photo Gallery"],
+      explain: "Photo editors don't need contacts, location, or microphone access!"
+    },
+    {
+      name: "Flashlight App",
+      permissions: ["Camera Flash", "Contacts", "Call Logs", "SMS"],
+      safe: ["Camera Flash"],
+      explain: "Flashlight only needs camera flash access. Other permissions are suspicious!"
+    },
+    {
+      name: "Weather App",
+      permissions: ["Location", "Internet", "Contacts", "Camera"],
+      safe: ["Location", "Internet"],
+      explain: "Weather apps need location and internet, but not contacts or camera!"
+    }
+  ];
+
+  let currentApp = 0;
+  let score = 0;
+  let selected = [];
+
+  function showApp() {
+    const app = apps[currentApp];
+    
+    container.innerHTML = `
+      <h1>📱 App Inspector</h1>
+      <p>Select permissions that are SAFE for this app to have!</p>
+      <div class="scoreboard">App ${currentApp + 1} of ${apps.length}</div>
+      
+      <div class="question-box fade">
+        <h2>${app.name}</h2>
+        <p>Requesting these permissions:</p>
+      </div>
+      
+      <div class="options-grid">
+        ${app.permissions.map(perm => `
+          <button onclick="togglePermission('${perm}')" 
+                  id="perm-${perm.replace(/\s/g, '')}"
+                  style="${selected.includes(perm) ? 'background: #00e676; transform: scale(1.05);' : ''}">
+            ${perm}
+          </button>
+        `).join('')}
+      </div>
+      
+      <button onclick="submitPermissions()" style="margin-top: 20px;">✅ Submit Answer</button>
+      <div class="feedback" id="feedback"></div>
+      <button class="secondary" onclick="showMainMenu()">🏠 Main Menu</button>
+    `;
+  }
+
+  window.togglePermission = function(perm) {
+    if (selected.includes(perm)) {
+      selected = selected.filter(p => p !== perm);
+    } else {
+      selected.push(perm);
+    }
+    showApp();
+  };
+
+  window.submitPermissions = function() {
+    const app = apps[currentApp];
+    const fb = document.getElementById("feedback");
+    
+    const correct = selected.every(p => app.safe.includes(p)) && 
+                   app.safe.every(p => selected.includes(p));
+    
+    if (correct) {
+      score += 30;
+      fb.style.color = "#00e676";
+      fb.textContent = "✅ Perfect! " + app.explain;
+    } else {
+      fb.style.color = "#ff5252";
+      fb.textContent = "❌ Not quite! " + app.explain;
+    }
+
+    selected = [];
+    currentApp++;
+    setTimeout(() => {
+      if (currentApp < apps.length) showApp();
+      else endGame(score, 90, "App Inspector");
+    }, 2500);
+  };
+
+  showApp();
+}
+
+// Game 10: Final Challenge
+function game10() {
+  const challenges = [
+    {
+      q: "You receive: 'Congratulations! You've won iPhone 15. Click: bit.ly/win-phone'. What do you do?",
+      options: ["Click the link", "Delete immediately", "Forward to friends", "Reply asking for details"],
+      a: 1,
+      explain: "Delete! Shortened links and prize offers are common phishing tactics."
+    },
+    {
+      q: "Your friend's account sends you a message: 'OMG check this video of you!' with a link. What do you do?",
+      options: ["Click immediately", "Verify with friend first", "Share on your story", "Download the video"],
+      a: 1,
+      explain: "Verify! Their account might be hacked. Always confirm before clicking."
+    },
+    {
+      q: "An app asks for: Camera, Microphone, Contacts, Location, SMS. It's a calculator app. What do you do?",
+      options: ["Grant all permissions", "Reject all permissions", "Grant only necessary ones", "Uninstall immediately"],
+      a: 3,
+      explain: "Uninstall! Calculator apps don't need ANY of these permissions."
+    },
+    {
+      q: "You're using public WiFi at a café. What should you avoid?",
+      options: ["Browsing news", "Online banking", "Watching videos", "Checking weather"],
+      a: 1,
+      explain: "Avoid banking! Public WiFi can be monitored. Never do financial transactions."
+    },
+    {
+      q: "Best way to store important passwords?",
+      options: ["Write in notebook", "Use same password everywhere", "Password manager app", "Notes app on phone"],
+      a: 2,
+      explain: "Password manager! It securely encrypts and stores all your passwords."
+    },
+    {
+      q: "A website has 'http://' instead of 'https://'. What does this mean?",
+      options: ["It's faster", "It's not secure", "It's cheaper", "It's mobile-friendly"],
+      a: 1,
+      explain: "Not secure! HTTPS encrypts data. Avoid entering sensitive info on HTTP sites."
+    },
+    {
+      q: "Someone comments on your child's photo asking where they study. What do you do?",
+      options: ["Reply politely", "Ignore", "Block and report", "Ask who they are"],
+      a: 2,
+      explain: "Block and report! Never share children's location with strangers online."
+    },
+    {
+      q: "What's the MOST important thing to teach kids about online safety?",
+      options: ["Don't use internet", "Share everything with parents", "Memorize passwords", "Never make online friends"],
+      a: 1,
+      explain: "Share with parents! Open communication helps kids stay safe and get help when needed."
+    }
+  ];
+
+  runQuizGame(challenges, "🏆 Final Challenge - Ultimate Test", 160);
+}
+</script>
+</body>
+</html>
